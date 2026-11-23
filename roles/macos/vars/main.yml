@@ -12,14 +12,15 @@ homebrew_install_packages:
   - most
   - bat
   - eza
-  - htop
   - btop
   - python3
   - scrcpy
+  - font-jetbrains-mono-nerd-font
+
+homebrew_optional_packages:
   - ghostty
   - rectangle
   - itsycal
   - jetbrains-toolbox
-  - font-jetbrains-mono-nerd-font
 
 sdkman_java_version: "21.0.11-jbr"

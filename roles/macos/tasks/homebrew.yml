@@ -23,10 +23,19 @@
     upgrade_all: true
   when: homebrew_check.rc == 0
 
-- name: Install packages with Homebrew
+- name: Install default packages with Homebrew
   community.general.homebrew:
     name: "{{ homebrew_install_packages }}"
     state: present
   when:
     - homebrew_check.rc == 0
     - homebrew_install_packages | length > 0
+
+- name: Install optional packages with Homebrew
+  community.general.homebrew:
+    name: "{{ homebrew_optional_packages }}"
+    state: present
+  when:
+    - homebrew_check.rc == 0
+    - install_optional_apps | default(false) | bool
+    - homebrew_optional_packages | length > 0
