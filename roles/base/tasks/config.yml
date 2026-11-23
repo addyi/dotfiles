@@ -9,17 +9,17 @@
   block:
     - name: Prompt for Git Name
       ansible.builtin.pause:
-        prompt: "Enter your Git Name [Default: {{ git_user_name }}]"
+        prompt: "Enter your Git Name (e.g. Adrian Renner (addyi)) [Default: {{ git_user_name if git_user_name else 'none' }}]"
       register: prompt_git_name
 
     - name: Prompt for Git Email
       ansible.builtin.pause:
-        prompt: "Enter your Git Email [Default: {{ git_user_email }}]"
+        prompt: "Enter your Git Email (e.g. addyi@users.noreply.github.com) [Default: {{ git_user_email if git_user_email else 'none' }}]"
       register: prompt_git_email
 
     - name: Prompt for Default Editor
       ansible.builtin.pause:
-        prompt: "Enter your preferred editor (nvim, micro, nano, vim) [Default: {{ default_editor }}]"
+        prompt: "Enter your preferred editor (micro, nvim, nano) [Default: {{ default_editor }}]"
       register: prompt_default_editor
 
     - name: Prompt for Optional macOS GUI Apps

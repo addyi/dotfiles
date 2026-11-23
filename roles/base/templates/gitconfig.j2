@@ -1,6 +1,12 @@
+{% if (git_user_name | default('', true) | length > 0) or (git_user_email | default('', true) | length > 0) %}
 [user]
+{% if git_user_name | default('', true) | length > 0 %}
 	name = {{ git_user_name }}
+{% endif %}
+{% if git_user_email | default('', true) | length > 0 %}
 	email = {{ git_user_email }}
+{% endif %}
+{% endif %}
 [core]
 	editor = {{ default_editor }}
 	autocrlf = input

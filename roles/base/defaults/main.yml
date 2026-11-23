@@ -1,5 +1,5 @@
 ---
-git_user_name: "Adrian Renner (addyi)"
-git_user_email: "addyi@users.noreply.github.com"
-default_editor: "nvim"
-install_optional_apps: true
+git_user_name: ""
+git_user_email: ""
+default_editor: "micro"
+install_optional_apps: false
