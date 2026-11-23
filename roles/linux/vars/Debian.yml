@@ -3,6 +3,7 @@ linux_packages:
   - git
   - zsh
   - git-delta
+  - ripgrep
   - fzf
   - fd-find
   - neovim

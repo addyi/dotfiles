@@ -4,6 +4,7 @@ homebrew_install_packages:
   - git
   - zsh
   - git-delta
+  - ripgrep
   - fzf
   - fd
   - nvim
