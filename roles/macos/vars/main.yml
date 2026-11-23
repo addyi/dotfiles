@@ -15,6 +15,7 @@ homebrew_install_packages:
   - eza
   - btop
   - fastfetch
+  - lazygit
   - python3
   - scrcpy
   - font-jetbrains-mono-nerd-font
