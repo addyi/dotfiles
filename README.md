@@ -1,68 +1,73 @@
-# Welcome to my Dotfiles Repository :wave:
+# Welcome to my Dotfiles :wave:
 
-Greetings, coding enthusiasts and lovers of productivity! This repository houses my personal collection of dotfiles, a
-work in progress :construction: which is poised to utilize an Ansible-pull playbook for setup and management once it's
-fully realized. There'll be something for everyone interested in refining their systems - Mac or Linux users, neovim
-fans, zsh aficionados, terminal appreciators - all are welcome here!
+Hey there! This repo is all about eliminating repetitive setup friction and maximizing daily developer happiness with minimal effort. Powered by **Ansible**, it transforms a fresh macOS or Linux machine into a fully equipped, cozy development environment in just a few minutes.
 
-> **Info**: see `docs` folder for more information
+## What This Does
 
-## Project Status: Work in Progress :construction:
+Instead of wasting valuable hours manually tweaking settings and copying files, this project automates the entire setup:
 
-Currently, the focus is on setting up an Ansible script that will allow us to:
+- 📦 **Installs Packages**: Automatically provisions essential CLI utilities, GUI apps, and development runtimes via Homebrew on macOS and native package managers on Linux (Arch, Fedora, Debian/Ubuntu).
+- 🗂️ **Moves Config Files**: Puts configuration dotfiles right where they belong across your home directory (`~/.config`, `~/.zshrc`, `~/.gitconfig`, SSH configs, and more).
+- 🛠️ **Sets Up Tools**: Wires up your daily workflow tools—including Zsh with Oh My Zsh, Tmux & TPM, Neovim, Micro, Ghostty, and Git—so you can hit the ground running with zero hassle.
 
-- Install various tools for our dev journey, such as neovim, zsh, fzf, and others.
-- Cater both to Mac (utilizing Homebrew) and later on Linux users (particular focus on Arch, possible Debian support in
-  future).
-- Efficiently copy or symlink dotfiles to their rightful places.
+## Quick Start (Installation)
 
-Pull up a chair, skim through some code, and feel free to contribute or learn from this project as we all strive for
-more knowledge and an overly complicated relationship with our computers :grin: Heartily accept this invitation to
-navigate through this exciting maze of configurations. Let the love of automation unite us and guide us towards
-top-notch, personalized system setups. Welcome aboard!
+Getting up and running takes just two quick steps:
 
-## Install on macOS
+### 1. Install Ansible
 
-> **Info**: see [docs/ansible.md](docs/ansible.md) for details
+- **macOS** (via [Homebrew](https://brew.sh/)):
+  ```bash
+  brew install ansible
+  ```
+- **Linux** (using your distro's package manager):
+  ```bash
+  # Arch Linux
+  sudo pacman -Syu ansible git
 
-1. Install [Homebrew](https://brew.sh/)
-2. Install ansible via brew: `brew install ansible`
-3. Run `ansible-pull -U https://github.com/addyi/dotfiles`
+  # Fedora / RedHat
+  sudo dnf install -y ansible git
 
-## Install on Linux
+  # Debian / Ubuntu
+  sudo apt update && sudo apt install -y ansible git
+  ```
 
-> **Info**: see [docs/ansible.md](docs/ansible.md) for details
+### 2. Run `ansible-pull`
 
-### Arch Linux
-1. Install Ansible and Git: `sudo pacman -Syu ansible git`
-2. Run `ansible-pull -U https://github.com/addyi/dotfiles -K`
+Let Ansible pull this repository and do the heavy lifting:
 
-### Fedora / RedHat
-1. Install Ansible and Git: `sudo dnf install -y ansible git`
-2. Run `ansible-pull -U https://github.com/addyi/dotfiles -K`
+- **macOS**:
+  ```bash
+  ansible-pull -U https://github.com/addyi/dotfiles
+  ```
+- **Linux** (pass `-K` to prompt for sudo):
+  ```bash
+  ansible-pull -U https://github.com/addyi/dotfiles -K
+  ```
 
-### Debian / Ubuntu
-1. Install Ansible and Git: `sudo apt update && sudo apt install -y ansible git`
-2. Run `ansible-pull -U https://github.com/addyi/dotfiles -K`
+## Configuration & Customization
 
-> **Note:** `-K` (`--ask-become-pass`) prompts for your `sudo` password to install system packages and update the default login shell.
+When you run this playbook for the first time, an interactive onboarding prompt will ask for your personal preferences:
+- **Git Name & Email**: Configures your identity in `~/.config/git/config`.
+- **Default Editor**: Sets your preferred terminal editor (`nvim`, `micro`, `nano`, `vim`) across `$EDITOR`, Git, and shell configs.
+- **Optional macOS GUI Apps**: Choose whether to install GUI applications (Ghostty, Rectangle, Itsycal, JetBrains Toolbox).
 
-## TODOs
+Your choices are automatically saved to **`~/.config/dotfiles/config.yml`** so subsequent runs execute seamlessly without re-prompting.
 
-Set up ansible script with following tasks:
+### Customizing `config.yml`
 
-- [x] Install tools e.g. nvim, zsh, fzf, ...
-    - [x] Mac (homebrew)
-    - [x] Linux (Arch, Fedora, Debian/Ubuntu)
-- [x] Set up oh-my-zsh including plugins
-    - [Custom theme](files/config/zsh/addyi.zsh-theme)
-    - External plugins to install
-        - zsh-autosuggestions
-        - zsh-syntax-highlighting
-    - Maybe it makes sense to create a custom oh-my-zsh repo with all the plugins and themes preinstalled
-        - Questions are how to keep it up to date and how to install it
-        - <https://github.com/ohmyzsh/ohmyzsh#unattended-install>
-- [x] Create `~/dev` folder and clone dotfile repository
-- [x] Copy or symlink dotfiles to correct locations
-- [x] Create ssh key (or document how to create it)
-- [x] Install [SDKMAN](docs/sdkman.md)
+You can edit `~/.config/dotfiles/config.yml` at any time to update your settings:
+
+```yaml
+---
+git_user_name: "Adrian Renner (addyi)"
+git_user_email: "addyi@users.noreply.github.com"
+default_editor: "micro" # micro, nvim, nano
+install_optional_apps: false # set to true to install optional GUI apps
+```
+
+Any omitted values will safely fall back to the repository defaults.
+
+---
+
+> 💡 **Need more details or local testing instructions?** Check out the [`docs`](docs) folder and [docs/ansible.md](docs/ansible.md) for extra guides and tips!
