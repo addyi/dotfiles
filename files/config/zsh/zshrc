@@ -61,8 +61,10 @@ alias tree="eza --tree --level=2 --git --header --group-directories-first"
 
 if command -v bat >/dev/null 2>&1; then
   alias cat="bat --paging=never"
+  alias batp="bat -p"
 elif command -v batcat >/dev/null 2>&1; then
   alias cat="batcat --paging=never"
+  alias batp="batcat -p"
 fi
 
 alias gbv="git branch -vv"
