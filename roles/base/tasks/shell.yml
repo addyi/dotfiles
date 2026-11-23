@@ -1,0 +1,14 @@
+---
+
+- name: Ensure ~/.config/shell directory exists
+  ansible.builtin.file:
+    path: "~/.config/shell"
+    state: directory
+    mode: '0755'
+
+- name: Copy shared shell environment configuration
+  ansible.builtin.copy:
+    src: "files/config/shell/env.sh"
+    dest: "~/.config/shell/env.sh"
+    mode: '0644'
+    backup: true

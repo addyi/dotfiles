@@ -1,0 +1,17 @@
+---
+
+- name: Check bash is installed
+  ansible.builtin.command: which bash
+  register: bash_check
+  failed_when:
+    - bash_check.rc != 0
+  ignore_errors: false
+  changed_when: false # Don't mark this as a change
+  check_mode: false
+
+- name: Copy my bashrc to the home directory
+  ansible.builtin.copy:
+    src: "files/config/bash/bashrc"
+    dest: "~/.bashrc"
+    backup: true
+  when: bash_check.rc == 0

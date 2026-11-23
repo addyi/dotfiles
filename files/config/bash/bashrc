@@ -1,0 +1,4 @@
+# Source shared environment and PATH configuration
+if [ -f "$HOME/.config/shell/env.sh" ]; then
+  . "$HOME/.config/shell/env.sh"
+fi

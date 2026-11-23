@@ -2,6 +2,12 @@
 - name: Set up Git configuration
   ansible.builtin.include_tasks: git.yml
 
+- name: Set up shared shell environment
+  ansible.builtin.include_tasks: shell.yml
+
+- name: Set up bash configuration
+  ansible.builtin.include_tasks: bash.yml
+
 - name: Set up zshrc and oh-my-zsh
   ansible.builtin.include_tasks: zsh.yml
 
