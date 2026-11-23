@@ -6,9 +6,9 @@
     state: directory
     mode: '0755'
 
-- name: Copy shared shell environment configuration
-  ansible.builtin.copy:
-    src: "files/config/shell/env.sh"
+- name: Template shared shell environment configuration
+  ansible.builtin.template:
+    src: "env.sh.j2"
     dest: "~/.config/shell/env.sh"
     mode: '0644'
     backup: true

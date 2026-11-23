@@ -4,10 +4,11 @@
     path: "~/.config/git"
     state: directory
 
-- name: Copy git config to .config directory
-  ansible.builtin.copy:
-    src: "files/config/git/config"
+- name: Template git config to .config directory
+  ansible.builtin.template:
+    src: "gitconfig.j2"
     dest: "~/.config/git/config"
+    mode: '0644'
     backup: true
 
 - name: Copy global gitignore to .config directory
