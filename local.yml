@@ -3,6 +3,9 @@
   hosts: localhost
   connection: local
   gather_facts: true
+  pre_tasks:
+    - name: Set up local dotfiles configuration
+      ansible.builtin.include_tasks: roles/base/tasks/config.yml
   roles:
     - role: macos
       when: ansible_facts['os_family'] == 'Darwin'

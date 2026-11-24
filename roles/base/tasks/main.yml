@@ -1,7 +1,4 @@
 ---
-- name: Set up local dotfiles configuration
-  ansible.builtin.include_tasks: config.yml
-
 - name: Set up Git configuration
   ansible.builtin.include_tasks: git.yml
 
