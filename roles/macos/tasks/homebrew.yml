@@ -17,10 +17,9 @@
     - homebrew_check.rc == 0
     - homebrew_taps | length > 0
 
-- name: Update and upgrade Homebrew packages
+- name: Update Homebrew
   community.general.homebrew:
     update_homebrew: true
-    upgrade_all: true
   when: homebrew_check.rc == 0
 
 - name: Install default packages with Homebrew
