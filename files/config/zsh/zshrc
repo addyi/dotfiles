@@ -82,6 +82,8 @@ alias aliases="als" # aliases omz plugin
 alias a="als" # aliases omz plugin
 alias af="alias | fzf"
 
+alias c="clear"
+
 alias yolo='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 
 alias o='open .'
