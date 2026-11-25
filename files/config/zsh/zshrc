@@ -30,6 +30,7 @@ plugins=(
   ssh-agent
   fzf
   gradle
+  lardis
   aliases
   alias-finder
   zsh-autosuggestions

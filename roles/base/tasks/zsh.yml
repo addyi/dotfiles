@@ -67,6 +67,14 @@
     - git_check.rc == 0
     - zsh_check.rc == 0
 
+- name: Copy custom oh-my-zsh plugins
+  ansible.builtin.copy:
+    src: "files/config/zsh/plugins/"
+    dest: "~/.config/zsh/oh-my-zsh/custom/plugins/"
+  when:
+    - git_check.rc == 0
+    - zsh_check.rc == 0
+
 - name: Copy my zshrc to the home directory
   ansible.builtin.copy:
     src: "files/config/zsh/zshrc"
