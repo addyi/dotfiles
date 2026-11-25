@@ -74,13 +74,13 @@ fi
 
 alias gbv="git branch -vv"
 
-alias zshconfig="vim ~/.zshrc"
-alias vimconfig="vim ~/.config/nvim/init.vim"
+alias zconf="vim ~/.zshrc"
+alias vconf="vim ~/.config/nvim/init.vim"
 alias omz="vim ~/.zshrc"
 
 alias aliases="als" # aliases omz plugin
 alias a="als" # aliases omz plugin
-alias afind="alias | fzf"
+alias af="alias | fzf"
 
 alias yolo='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 
