@@ -3,3 +3,4 @@ git_user_name: ""
 git_user_email: ""
 default_editor: "micro"
 install_optional_apps: false
+install_claude_config: false

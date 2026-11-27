@@ -26,5 +26,9 @@
 - name: Set up Micro configuration
   ansible.builtin.include_tasks: micro.yml
 
+- name: Set up Claude configuration
+  ansible.builtin.include_tasks: claude.yml
+  when: install_claude_config | default(false) | bool
+
 - name: Set up "~/dev" directory
   ansible.builtin.include_tasks: dev-directory.yml

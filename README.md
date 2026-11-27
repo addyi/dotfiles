@@ -51,6 +51,7 @@ When you run this playbook for the first time, an interactive onboarding prompt 
 - **Git Name & Email**: Configures your identity in `~/.config/git/config`.
 - **Default Editor**: Sets your preferred terminal editor (`nvim`, `micro`, `nano`, `vim`) across `$EDITOR`, Git, and shell configs.
 - **Optional macOS GUI Apps**: Choose whether to install GUI applications (Ghostty, Rectangle, Itsycal, JetBrains Toolbox).
+- **Claude Configuration**: Choose whether to set up global `CLAUDE.md` in `~/.claude/CLAUDE.md`.
 
 Your choices are automatically saved to **`~/.config/dotfiles/config.yml`** so subsequent runs execute seamlessly without re-prompting.
 
@@ -64,6 +65,7 @@ git_user_name: "Adrian Renner (addyi)"
 git_user_email: "addyi@users.noreply.github.com"
 default_editor: "micro" # micro, nvim, nano
 install_optional_apps: false # set to true to install optional GUI apps
+install_claude_config: false # set to true to set up ~/.claude/CLAUDE.md
 ```
 
 Any omitted values will safely fall back to the repository defaults.

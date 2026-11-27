@@ -1,0 +1,12 @@
+---
+- name: Ensure ~/.claude directory exists
+  ansible.builtin.file:
+    path: "~/.claude"
+    state: directory
+    mode: "0755"
+
+- name: Copy CLAUDE.md to ~/.claude directory
+  ansible.builtin.copy:
+    src: "files/config/claude/CLAUDE.md"
+    dest: "~/.claude/CLAUDE.md"
+    backup: true

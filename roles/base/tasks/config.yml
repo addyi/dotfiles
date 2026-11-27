@@ -27,12 +27,18 @@
         prompt: "Install optional macOS GUI apps (e.g. Ghostty, Rectangle, Itsycal, JetBrains Toolbox)? (y/n) [Default: {{ 'y' if install_optional_apps else 'n' }}]"
       register: prompt_optional_apps
 
+    - name: Prompt for Claude Configuration
+      ansible.builtin.pause:
+        prompt: "Set up global Claude configuration (CLAUDE.md)? (y/n) [Default: {{ 'y' if install_claude_config else 'n' }}]"
+      register: prompt_claude_config
+
     - name: Set resolved variables
       ansible.builtin.set_fact:
         git_user_name: "{{ prompt_git_name.user_input | default(git_user_name, true) }}"
         git_user_email: "{{ prompt_git_email.user_input | default(git_user_email, true) }}"
         default_editor: "{{ prompt_default_editor.user_input | default(default_editor, true) }}"
         install_optional_apps: "{{ (prompt_optional_apps.user_input | default(('y' if install_optional_apps else 'n'), true) | lower) in ['y', 'yes', 'true'] }}"
+        install_claude_config: "{{ (prompt_claude_config.user_input | default(('y' if install_claude_config else 'n'), true) | lower) in ['y', 'yes', 'true'] }}"
 
     - name: Ensure ~/.config/dotfiles directory exists
       ansible.builtin.file:
@@ -50,6 +56,7 @@
           git_user_email: "{{ git_user_email }}"
           default_editor: "{{ default_editor }}"
           install_optional_apps: {{ install_optional_apps | bool }}
+          install_claude_config: {{ install_claude_config | bool }}
 
 - name: Load local configuration file
   ansible.builtin.include_vars:
