@@ -19,19 +19,35 @@
 	side-by-side = false
 	line-numbers = true
 [merge]
-	conflictstyle = diff3
+	conflictstyle = zdiff3
 [diff]
 	colorMoved = default
+	algorithm = histogram
+	mnemonicPrefix = true
 [pager]
 	branch = false
 	log = true
 [rerere]
-    enabled = true
+	enabled = true
+	autoupdate = true
 [init]
 	defaultBranch = main
 [pull]
 	rebase = true
+[rebase]
+	autoStash = true
+	autoSquash = true
 [push]
 	autoSetupRemote = true
+	followTags = true
 [fetch]
 	prune = true
+	pruneTags = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[column]
+	ui = auto
+[help]
+	autocorrect = prompt
