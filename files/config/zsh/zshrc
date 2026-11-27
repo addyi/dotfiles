@@ -30,7 +30,8 @@ plugins=(
   ssh-agent
   fzf
   gradle
-  lardis
+  lardis # Custom
+  git-branch-view # Custom
   aliases
   alias-finder
   zsh-autosuggestions
@@ -72,8 +73,6 @@ elif command -v batcat >/dev/null 2>&1; then
   alias cat="batcat --paging=never"
   alias batp="batcat -p"
 fi
-
-alias gbv="git branch -vv"
 
 alias dconf="cd ~/dev/dotfiles"
 alias vconf="vim ~/dev/dotfiles/files/config/nvim/init.vim"
