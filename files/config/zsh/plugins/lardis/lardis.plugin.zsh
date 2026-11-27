@@ -41,7 +41,10 @@ alias bkf='gradle ktlintFormat'
 alias bkfd='gradle ktlintFormat detekt'
 
 # Daemon, Environment & Utility Tasks
-alias buds='gradle --stop'
+alias buds!='gradle --stop'
 alias budst='gradle --status'
 alias bujt='gradle -q javaToolchains'
 alias buudj='gradle updateDaemonJvm --jvm-version=21 --jvm-vendor=jbr'
+
+alias ldir="cd ~/dev/lardis"
+alias lmob="cd ~/dev/lardis/mobile"

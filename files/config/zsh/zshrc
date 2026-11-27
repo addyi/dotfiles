@@ -75,9 +75,9 @@ fi
 
 alias gbv="git branch -vv"
 
-alias zconf="vim ~/.zshrc"
-alias vconf="vim ~/.config/nvim/init.vim"
-alias omz="vim ~/.zshrc"
+alias dconf="cd ~/dev/dotfiles"
+alias vconf="vim ~/dev/dotfiles/files/config/nvim/init.vim"
+alias zconf="vim ~/dev/dotfiles/files/config/zsh/zshrc"
 
 alias aliases="als" # aliases omz plugin
 alias a="als" # aliases omz plugin
