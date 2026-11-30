@@ -28,6 +28,11 @@ alias blad='gradle :Launcher:assembleDebug'
 alias blar='gradle :Launcher:assembleRelease'
 alias blb='gradle :Launcher:build'
 
+# Copy apk tasks
+alias bcm='gradle buildOneApps'
+alias bco='gradle buildOtaApks'
+alias bcp='gradle buildPersoApks'
+
 # Clean
 alias bxx='gradle clean'
 
