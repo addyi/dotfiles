@@ -1,0 +1,17 @@
+---
+# Records which commit of this repository was applied, for the dotfiles-update zsh plugin.
+
+- name: Get the commit of the applied dotfiles
+  ansible.builtin.command:
+    argv: [git, -C, "{{ playbook_dir }}", rev-parse, HEAD]
+  register: dotfiles_commit
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Record the installed dotfiles commit
+  ansible.builtin.copy:
+    dest: "{{ ansible_facts['env']['HOME'] }}/.config/dotfiles/installed-commit"
+    content: "{{ dotfiles_commit.stdout }}\n"
+    mode: "0644"
+  when: dotfiles_commit.rc == 0

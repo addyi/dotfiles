@@ -76,6 +76,13 @@ Any omitted values will safely fall back to the repository defaults.
 environment variables, plugin settings) into **`~/.zshrc.local`** instead: it is loaded at the end of `~/.zshrc`.
 The setup creates it with a short comment if it is missing and never changes it afterwards.
 
+## Update Notifications
+
+The setup never updates itself. Instead, zsh checks about once a week in the background whether `master` has a new
+version and, if so, prints a one-line hint with the update command (at most once a week). To turn it off, add
+`DOTFILES_UPDATE_CHECK=false` to `~/.zshrc.local`. Details are in
+[`dotfiles-update.plugin.zsh`](files/config/zsh/plugins/dotfiles-update/dotfiles-update.plugin.zsh).
+
 ## Backup & Restore
 
 On the first run, every file the setup overwrites or deletes (e.g. `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`) is backed

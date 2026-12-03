@@ -32,6 +32,7 @@ plugins=(
   gradle
   lardis # Custom
   git-branch-view # Custom
+  dotfiles-update # Custom
   aliases
   alias-finder
   zsh-autosuggestions

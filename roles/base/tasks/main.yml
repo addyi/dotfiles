@@ -32,3 +32,6 @@
 
 - name: Set up "~/dev" directory
   ansible.builtin.include_tasks: dev-directory.yml
+
+- name: Record installed dotfiles version
+  ansible.builtin.include_tasks: version.yml

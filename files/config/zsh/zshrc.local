@@ -5,3 +5,8 @@
 # Examples:
 # export PATH="$HOME/tools/bin:$PATH"
 # alias work="cd ~/dev/work"
+#
+# Update hint (dotfiles-update plugin):
+# DOTFILES_UPDATE_CHECK=false          # turn off the update check and hint
+# DOTFILES_UPDATE_INTERVAL_DAYS=7      # days between checks and between hints
+# DOTFILES_UPDATE_REPO=https://github.com/addyi/dotfiles   # repository to check, e.g. your fork
