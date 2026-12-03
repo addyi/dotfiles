@@ -1,0 +1,4 @@
+# bash login shells (default on macOS terminals) read only this file; delegate to ~/.bashrc.
+if [ -f "$HOME/.bashrc" ]; then
+  . "$HOME/.bashrc"
+fi
