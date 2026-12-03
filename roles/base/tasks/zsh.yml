@@ -81,3 +81,11 @@
     dest: "~/.zshrc"
     backup: true
   when: zsh_check.rc == 0
+
+- name: Create ~/.zshrc.local for machine-specific settings (never overwritten)
+  ansible.builtin.copy:
+    src: "files/config/zsh/zshrc.local"
+    dest: "~/.zshrc.local"
+    mode: "0644"
+    force: false
+  when: zsh_check.rc == 0

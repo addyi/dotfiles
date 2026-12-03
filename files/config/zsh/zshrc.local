@@ -1,0 +1,7 @@
+# Machine-specific zsh settings.
+# Created by the dotfiles setup from https://github.com/addyi/dotfiles. Its ~/.zshrc loads this file at the end;
+# ~/.zshrc is overwritten on updates, this file is never touched again.
+#
+# Examples:
+# export PATH="$HOME/tools/bin:$PATH"
+# alias work="cd ~/dev/work"

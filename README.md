@@ -70,6 +70,12 @@ install_claude_config: false # set to true to set up ~/.claude/CLAUDE.md
 
 Any omitted values will safely fall back to the repository defaults.
 
+## Local Customization
+
+`~/.zshrc` is managed by this repository and overwritten on every run. Put machine-specific settings (aliases, `PATH`,
+environment variables, plugin settings) into **`~/.zshrc.local`** instead: it is loaded at the end of `~/.zshrc`.
+The setup creates it with a short comment if it is missing and never changes it afterwards.
+
 ## Backup & Restore
 
 On the first run, every file the setup overwrites or deletes (e.g. `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`) is backed

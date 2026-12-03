@@ -88,6 +88,13 @@ alias yolo='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 
 alias o='open .'
 
+### LOCAL OVERRIDES
+# Machine-specific settings go into ~/.zshrc.local. The setup creates it once and never overwrites or deletes it,
+# so it survives updates of this file. It is loaded last, so it can override anything above.
+if [[ -f "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi
+
 ### FASTFETCH ON INTERACTIVE TERMINAL
 # Only run if fastfetch exists, stdout is an interactive TTY, and not in an automated/dumb environment
 if [[ -t 1 ]] && [[ "$TERM" != "dumb" ]] && [[ -z "$CI" ]] && command -v fastfetch >/dev/null 2>&1; then
