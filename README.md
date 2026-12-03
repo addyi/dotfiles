@@ -70,6 +70,11 @@ install_claude_config: false # set to true to set up ~/.claude/CLAUDE.md
 
 Any omitted values will safely fall back to the repository defaults.
 
+## Backup & Restore
+
+On the first run, every file the setup overwrites or deletes (e.g. `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`) is backed
+up to `~/.config/backup/`. See [docs/backup.md](docs/backup.md) for what is backed up and how to restore it by hand.
+
 ---
 
 > 💡 **Need more details or local testing instructions?** Check out the [`docs`](docs) folder and [docs/ansible.md](docs/ansible.md) for extra guides and tips!

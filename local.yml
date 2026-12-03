@@ -6,6 +6,8 @@
   pre_tasks:
     - name: Set up local dotfiles configuration
       ansible.builtin.include_tasks: roles/base/tasks/config.yml
+    - name: Back up existing dotfiles on first run
+      ansible.builtin.include_tasks: roles/base/tasks/backup.yml
   roles:
     - role: macos
       when: ansible_facts['os_family'] == 'Darwin'

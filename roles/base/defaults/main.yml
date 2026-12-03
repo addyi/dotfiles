@@ -4,3 +4,34 @@ git_user_email: ""
 default_editor: "micro"
 install_optional_apps: false
 install_claude_config: false
+
+# --- First-run backup (see roles/base/tasks/backup.yml) ---
+# All paths are relative to $HOME. Keep these lists in sync with the tasks that write into $HOME.
+dotfiles_backup_dir: "{{ ansible_facts['env']['HOME'] }}/.config/backup"
+
+# Files the setup overwrites: backed up, then replaced by the playbook.
+dotfiles_backup_replaced:
+  - .zshrc
+  - .bashrc
+  - .bash_profile
+  - .config/git/config
+  - .config/git/ignore
+  - .config/shell/env.sh
+  - .ssh/config
+  - .config/tmux/tmux.conf
+  - .config/nvim/init.vim
+  - .config/ghostty/config
+  - .config/micro/settings.json
+  - .claude/CLAUDE.md
+
+# Files that shadow or duplicate this setup: backed up, then deleted.
+dotfiles_backup_removed:
+  - .zprofile
+  - .zshenv
+  - .zlogin
+  - .bash_login
+  - .profile
+  - .gitconfig
+  - .tmux.conf
+  - .oh-my-zsh
+  - .config/nvim/init.lua

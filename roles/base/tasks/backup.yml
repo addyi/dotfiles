@@ -1,0 +1,87 @@
+---
+# One-time backup of everything the setup touches, so the setup can be undone by hand.
+# docs/backup.md explains it and is copied into the backup as README.md.
+# Runs only while no manifest exists. The manifest is written last: if the run aborts earlier,
+# nothing has been deleted yet and the next run starts the backup from scratch.
+
+- name: Check for an existing dotfiles backup manifest
+  ansible.builtin.stat:
+    path: "{{ dotfiles_backup_dir }}/manifest.yml"
+  register: dotfiles_backup_manifest
+
+- name: First-run backup of existing dotfiles
+  when: not dotfiles_backup_manifest.stat.exists
+  vars:
+    home: "{{ ansible_facts['env']['HOME'] }}"
+    store: "{{ dotfiles_backup_dir }}/home"
+    replaced_existing: "{{ dotfiles_backup_replaced_stat.results | selectattr('stat.exists') | map(attribute='item') | list }}"
+    replaced_absent: "{{ dotfiles_backup_replaced_stat.results | rejectattr('stat.exists') | map(attribute='item') | list }}"
+    removed_existing: "{{ dotfiles_backup_removed_stat.results | selectattr('stat.exists') | map(attribute='item') | list }}"
+  block:
+    - name: Inspect files the setup overwrites
+      ansible.builtin.stat:
+        path: "{{ home }}/{{ item }}"
+        follow: false
+        get_checksum: false
+      loop: "{{ dotfiles_backup_replaced }}"
+      register: dotfiles_backup_replaced_stat
+
+    - name: Inspect files that conflict with the setup
+      ansible.builtin.stat:
+        path: "{{ home }}/{{ item }}"
+        follow: false
+        get_checksum: false
+      loop: "{{ dotfiles_backup_removed }}"
+      register: dotfiles_backup_removed_stat
+
+    - name: Reset partial backup from an aborted run
+      ansible.builtin.file:
+        path: "{{ store }}"
+        state: absent
+
+    - name: Create backup directory
+      ansible.builtin.file:
+        path: "{{ dotfiles_backup_dir }}"
+        state: directory
+        mode: "0700"
+
+    - name: Create parent directories inside the backup
+      ansible.builtin.file:
+        path: "{{ (store ~ '/' ~ item) | dirname }}"
+        state: directory
+        mode: "0700"
+      loop: "{{ replaced_existing + removed_existing }}"
+
+    - name: Back up existing files (preserving mode, symlinks and directories)
+      ansible.builtin.command:
+        argv: [cp, -a, "{{ home }}/{{ item }}", "{{ store }}/{{ item }}"]
+      loop: "{{ replaced_existing + removed_existing }}"
+      changed_when: true
+
+    - name: Add README explaining the backup
+      ansible.builtin.copy:
+        src: "docs/backup.md"
+        dest: "{{ dotfiles_backup_dir }}/README.md"
+        mode: "0600"
+
+    - name: Write backup manifest
+      ansible.builtin.copy:
+        dest: "{{ dotfiles_backup_dir }}/manifest.yml"
+        mode: "0600"
+        content: |
+          # First-run backup of the dotfiles setup. Paths are relative to $HOME, backups are in ./home/.
+          # See README.md next to this file for how to restore.
+          {{ manifest | to_nice_yaml(indent=2, sort_keys=False) }}
+      vars:
+        manifest:
+          created: "{{ ansible_facts['date_time']['iso8601'] }}"
+          login_shell: "{{ ansible_facts['user_shell'] | default('unknown', true) }}"
+          backed_up_and_replaced: "{{ replaced_existing }}"
+          backed_up_and_deleted: "{{ removed_existing }}"
+          not_present_before: "{{ replaced_absent }}"
+
+    - name: Delete files that conflict with the setup
+      ansible.builtin.file:
+        path: "{{ home }}/{{ item }}"
+        state: absent
+      loop: "{{ removed_existing }}"
