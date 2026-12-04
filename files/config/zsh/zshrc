@@ -1,7 +1,3 @@
-### SHARED ENVIRONMENT
-if [[ -f "$HOME/.config/shell/env.sh" ]]; then
-  source "$HOME/.config/shell/env.sh"
-fi
 typeset -U path PATH  # Ensures PATH contains no duplicate entries in Zsh
 
 ### OH-MY-ZSH CONFIGURATION
@@ -79,6 +75,7 @@ alias dconf="cd ~/dev/dotfiles"
 alias vconf="vim ~/dev/dotfiles/files/config/nvim/init.vim"
 alias zconf="vim ~/dev/dotfiles/files/config/zsh/zshrc"
 alias zlconf="vim ~/.zshrc.local"
+alias elconf="vim ~/.config/shell/env.local.sh"
 
 alias aliases="als" # aliases omz plugin
 alias a="als" # aliases omz plugin

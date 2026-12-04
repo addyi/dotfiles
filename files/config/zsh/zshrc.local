@@ -1,9 +1,9 @@
-# Machine-specific zsh settings.
+# Machine-specific zsh settings (aliases, completions, interactive options).
+# Note: For environment variables, use ~/.config/shell/env.local.sh instead.
 # Created by the dotfiles setup from https://github.com/addyi/dotfiles. Its ~/.zshrc loads this file at the end;
 # ~/.zshrc is overwritten on updates, this file is never touched again.
 #
 # Examples:
-# export PATH="$HOME/tools/bin:$PATH"
 # alias work="cd ~/dev/work"
 #
 # Update hint (dotfiles-update plugin):

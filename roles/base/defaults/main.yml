@@ -11,6 +11,7 @@ dotfiles_backup_dir: "{{ ansible_facts['env']['HOME'] }}/.config/backup"
 
 # Files the setup overwrites: backed up, then replaced by the playbook.
 dotfiles_backup_replaced:
+  - .zshenv
   - .zshrc
   - .bashrc
   - .bash_profile
@@ -27,7 +28,6 @@ dotfiles_backup_replaced:
 # Files that shadow or duplicate this setup: backed up, then deleted.
 dotfiles_backup_removed:
   - .zprofile
-  - .zshenv
   - .zlogin
   - .bash_login
   - .profile

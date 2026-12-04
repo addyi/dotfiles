@@ -72,9 +72,11 @@ Any omitted values will safely fall back to the repository defaults.
 
 ## Local Customization
 
-`~/.zshrc` is managed by this repository and overwritten on every run. Put machine-specific settings (aliases, `PATH`,
-environment variables, plugin settings) into **`~/.zshrc.local`** instead: it is loaded at the end of `~/.zshrc`.
-The setup creates it with a short comment if it is missing and never changes it afterwards.
+Shell configurations are managed by this repository and overwritten on every run:
+- Put machine-specific environment variables and credentials into **`~/.config/shell/env.local.sh`** (loaded by all shells and non-interactive scripts).
+- Put machine-specific interactive zsh settings (aliases, completions, plugin settings) into **`~/.zshrc.local`** (loaded at the end of `~/.zshrc`).
+
+The setup creates these files with starter comments if missing and never overwrites them afterwards.
 
 ## Update Notifications
 

@@ -18,8 +18,8 @@ paths listed in `roles/base/defaults/main.yml`, so update them in the same chang
 ## Conventions
 
 - YAML: 2-space indentation, max. 120 characters per line, fully qualified module names, every task has a `name`.
-- `~/.zshrc.local` belongs to the user: the setup only creates it if missing (`force: false`) and must never
-  overwrite, back up or delete it.
+- `~/.zshrc.local` and `~/.config/shell/env.local.sh` belong to the user: the setup only creates them if missing
+  (`force: false`) and must never overwrite, back up or delete them.
 
 ## Testing
 

@@ -49,5 +49,6 @@ This does not remove anything the setup added: files under `not_present_before`,
 installed packages stay in place. Remove them manually if needed. To get the original login shell back, run
 `chsh -s <login_shell from manifest.yml>`.
 
-`~/.zshrc.local` holds machine-specific settings and is only loaded by the setup's `~/.zshrc`. After restoring your
-own `~/.zshrc`, nothing loads it anymore: move what you still need into your `~/.zshrc`.
+`~/.zshrc.local` and `~/.config/shell/env.local.sh` hold machine-specific settings and are only loaded by the setup's
+configs. After restoring your own shell configs, nothing loads them anymore: move what you still need into your own
+configuration files.

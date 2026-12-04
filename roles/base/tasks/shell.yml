@@ -12,3 +12,10 @@
     dest: "~/.config/shell/env.sh"
     mode: '0644'
     backup: true
+
+- name: Create ~/.config/shell/env.local.sh for machine-specific env vars (never overwritten)
+  ansible.builtin.copy:
+    src: "files/config/shell/env.local.sh"
+    dest: "~/.config/shell/env.local.sh"
+    mode: '0644'
+    force: false
