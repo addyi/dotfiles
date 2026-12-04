@@ -35,7 +35,7 @@ plugins=(
   zsh-syntax-highlighting
 )
 
-export ZSH_COMPDUMP=$ZSH/cache/.zcompdump-$HOST # move caches to sensible directory
+export ZSH_COMPDUMP="$ZSH/cache/.zcompdump-$HOST-$ZSH_VERSION" # move caches to sensible directory
 source $ZSH/oh-my-zsh.sh
 
 ### HISTORY CONFIGURATION
