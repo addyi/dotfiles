@@ -76,6 +76,7 @@ alias vconf="vim ~/dev/dotfiles/files/config/nvim/init.vim"
 alias zconf="vim ~/dev/dotfiles/files/config/zsh/zshrc"
 alias zlconf="vim ~/.zshrc.local"
 alias elconf="vim ~/.config/shell/env.local.sh"
+alias rmab="rm -f -- *@*~(DN)" # Remove ansible backup
 
 alias aliases="als" # aliases omz plugin
 alias a="als" # aliases omz plugin
