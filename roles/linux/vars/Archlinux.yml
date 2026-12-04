@@ -1,6 +1,7 @@
 ---
 linux_packages:
   - git
+  - git-lfs
   - zsh
   - git-delta
   - ripgrep
