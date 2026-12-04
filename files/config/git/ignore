@@ -23,3 +23,13 @@ Thumbs.db
 
 # Logs and runtime caches
 *.log
+
+# git worktrees inside the project directory
+.worktrees/
+
+### AI ###
+
+# Claude Code: local worktrees and personal settings
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
